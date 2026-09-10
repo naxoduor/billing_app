@@ -1,0 +1,14 @@
+diameter:
+  host: diameter-server.example.com
+  realm: example.com
+  port: 3868
+  transport: TCP
+
+  local:
+    host: spring-diameter.example.com
+    realm: example.com
+
+  peer:
+    host: hss.example.com
+    realm: example.com
+    port: 3868
