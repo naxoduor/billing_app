@@ -1,3 +1,39 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: isp-management
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/radius
+    username: ${DB_USERNAME:radiususer}
+    password: ${DB_PASSWORD}
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+isp:
+  radius:
+    accounting-table: radacct
+
+  network:
+    snmp:
+      timeout: 3000
+      retries: 2
+
+
 diameter:
   host: diameter-server.example.com
   realm: example.com
@@ -12,3 +48,13 @@ diameter:
     host: hss.example.com
     realm: example.com
     port: 3868
+
+  spring:
+    datasource:
+      url: jdbc:postgresql://localhost:5432/radius
+      username: radiususer
+      password: admin
+
+    jpa:
+      hibernate:
+        ddl-auto: none
